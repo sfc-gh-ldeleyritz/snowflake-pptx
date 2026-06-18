@@ -1,0 +1,10 @@
+{
+  "name": "snowflake-pptx",
+  "version": "2.2.0",
+  "description": "Generate on-brand Snowflake .pptx presentations from the official January 2026 template",
+  "author": {
+    "name": "Alex Ross"
+  },
+  "skills": "skills",
+  "hooks": "hooks"
+}

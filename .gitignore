@@ -1,0 +1,42 @@
+docs/
+.DS_Store
+temp/*
+output/
+node_modules/
+__pycache__/
+.pytest_cache
+package-lock.json
+package.json
+!scripts/node/SnowflakeCreativePptx/package.json
+!scripts/node/SnowflakeCreativePptx/package-lock.json
+.vscode
+snowflake-pptx-generator.sln
+tmp/
+.worktrees/
+temp/
+
+# Dev-only — excluded from distribution
+hooks/test_*
+AGENTS.md
+.claude
+.superpowers/
+snowflake-pptx.sln
+
+# Build artifacts — keep bin/Release/ but exclude Debug and obj/
+scripts/dotnet/SnowflakePptx/bin/Debug/
+scripts/dotnet/SnowflakePptx/obj/
+scripts/dotnet/SnowflakePptx.Tests/bin/
+scripts/dotnet/SnowflakePptx.Tests/obj/
+
+# Internal planning docs — not for distribution
+docs/superpowers/
+
+# Dev tooling
+tools/
+
+# Test suites
+#tests/
+
+# Sample/demo files
+future_of_solution_engineering.*
+spcs_for_data_engineers*.pptx

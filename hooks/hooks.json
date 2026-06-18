@@ -1,0 +1,67 @@
+{
+  "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/preflight.py",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/resume-detector.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write|edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/yaml-emdash-check.py",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/yaml-slide-type-check.py",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/checkpoint.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/postbuild.py",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/checkpoint.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CORTEX_PLUGIN_ROOT}/hooks/yaml-emdash-prebuild.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+}
